@@ -1,5 +1,6 @@
 import bcrypt from "bcrypt";
 import User from "../models/user.model.js";
+import jwt from "jsonwebtoken";
 
 export const registerUser = async ({ name, email, password }) => {
     //Check whether user exists
@@ -22,3 +23,35 @@ export const registerUser = async ({ name, email, password }) => {
 
     return user;
 }
+
+//Login Functionality
+export const loginUser = async ({ email, password })=>{
+    const user = await User.findOne({ email }).select("+password");
+
+    if(!user) {
+        const error = new Error("Invalid email or password");
+        error.statusCode = 401;
+        throw error;
+    }
+
+    const isPasswordCorrect = await bcrypt.compare(password, user.password);
+
+    if(!isPasswordCorrect) {
+        const error = new Error("Invalid email or password");
+        error.statusCode = 401;
+        throw error;
+    }
+
+    const token = jwt.sign(
+        {
+            userId: user._id,
+            role: user.role
+        },
+        process.env.JWT_SECRET,
+        {
+            expiresIn: "1d"
+        }
+    );
+
+    return { user, token };
+};

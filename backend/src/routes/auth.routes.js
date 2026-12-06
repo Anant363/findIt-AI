@@ -1,11 +1,14 @@
 import express from "express";
 
-import { register } from "../controllers/auth.controller.js";
+import { register, login } from "../controllers/auth.controller.js";
 import validate from "../middleware/validate.middleware.js";
-import { registerSchema } from "../validators/auth.validator.js";
+import { registerSchema, loginSchema } from "../validators/auth.validator.js";
+import { loginUser } from "../services/auth.service.js";
 
 const router = express.Router();
 
 router.post("/register", validate(registerSchema), register);
+
+router.post("/login", validate(loginSchema), login);
 
 export default router;
