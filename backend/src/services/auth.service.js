@@ -14,15 +14,27 @@ export const registerUser = async ({ name, email, password }) => {
 
     const hashedPassword = await bcrypt.hash(password, 12);
 
-    const user = await User.create({
-        name,
-        email,
-        password: hashedPassword,
-        role: "user"
-    });
+    let user;
+
+    try {
+        user = await User.create({
+            name,
+            email,
+            password: hashedPassword,
+            role: "user"
+        });
+    } catch (error) {
+        if (error.code === 11000) {
+            const duplicateError = new Error("Email is already registered");
+            duplicateError.statusCode = 409;
+            throw duplicateError;
+        }
+
+        throw error;
+    }
 
     return user;
-}
+};
 
 //Login Functionality
 export const loginUser = async ({ email, password })=>{
@@ -37,6 +49,12 @@ export const loginUser = async ({ email, password })=>{
     const isPasswordCorrect = await bcrypt.compare(password, user.password);
 
     if(!isPasswordCorrect) {
+        const error = new Error("Invalid email or password");
+        error.statusCode = 401;
+        throw error;
+    }
+
+    if(!user.isActive) {
         const error = new Error("Invalid email or password");
         error.statusCode = 401;
         throw error;
