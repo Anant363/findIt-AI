@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import User from "../models/user.model.js";
 
-const protect = async (req, res, next) => {
+export const protect = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
 
@@ -48,4 +48,14 @@ const protect = async (req, res, next) => {
   }
 };
 
-export default protect;
+export const restrictTo = (...roles) => {
+  return (req, res, next) => {
+    if (!roles.includes(req.user.role)) {
+      const error = new Error("You do not have permission to perform this action");
+      error.statusCode = 403;
+      return next(error);
+    }
+
+    next();
+  };
+};

@@ -3,7 +3,7 @@ import express from "express";
 import { register, login, getMe } from "../controllers/auth.controller.js";
 import validate from "../middleware/validate.middleware.js";
 import { registerSchema, loginSchema } from "../validators/auth.validator.js";
-import protect from "../middleware/auth.middleware.js";
+import {protect, restrictTo} from "../middleware/auth.middleware.js";
 
 const router = express.Router();
 
