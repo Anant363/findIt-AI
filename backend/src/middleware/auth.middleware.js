@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import User from "../models/user.model.js";
+import { env } from "../config/env.js";
 
 export const protect = async (req, res, next) => {
   try {
@@ -22,7 +23,7 @@ export const protect = async (req, res, next) => {
     let decoded;
 
     try {
-        decoded = jwt.verify(token, process.env.JWT_SECRET);
+        decoded = jwt.verify(token, env.JWT_SECRET);
 
         const user = await User.findById(decoded.userId);
 

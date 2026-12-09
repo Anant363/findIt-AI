@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import User from "../models/user.model.js";
 import jwt from "jsonwebtoken";
+import { env } from "../config/env.js";
 
 export const registerUser = async ({ name, email, password }) => {
     //Check whether user exists
@@ -65,7 +66,7 @@ export const loginUser = async ({ email, password })=>{
             userId: user._id,
             role: user.role
         },
-        process.env.JWT_SECRET,
+        env.JWT_SECRET,
         {
             expiresIn: "1d"
         }
