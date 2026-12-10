@@ -29,3 +29,13 @@ export const getApprovedItemById = async (itemId) => {
 
     return item;
 };
+
+export const getMyItems = async (userId) => {
+    const items = await Item.find({
+        reportedBy: userId
+    })
+    .select("name description category type color location date status moderationStatus createdAt")
+    .sort({ createdAt: -1 });
+
+    return items;
+};
