@@ -18,3 +18,14 @@ export const getApprovedItems = async ()=> {
 
     return items;
 }
+
+export const getApprovedItemById = async (itemId) => {
+    const item = await Item.findOne({
+        _id: itemId,
+        moderationStatus: "approved"
+    }).select(
+        "name description category type color location date status createdAt"
+    );
+
+    return item;
+};

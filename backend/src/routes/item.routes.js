@@ -2,7 +2,7 @@ import express from "express";
 import { protect } from "../middleware/auth.middleware.js";
 import validate from "../middleware/validate.middleware.js";
 import { createItemSchema } from "../validators/item.validator.js";
-import { createItemController, getApprovedItemsController } from "../controllers/item.controller.js";
+import { createItemController, getApprovedItemsController, getApprovedItemByIdController } from "../controllers/item.controller.js";
 
 const router = express.Router();
 
@@ -16,6 +16,11 @@ router.post(
 router.get(
     "/",
     getApprovedItemsController
+);
+
+router.get(
+    "/:id", 
+    getApprovedItemByIdController
 );
 
 export default router; 
