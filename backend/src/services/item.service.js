@@ -8,3 +8,13 @@ export const createItem = async (itemData, userId) => {
 
     return item;
 }
+
+export const getApprovedItems = async ()=> {
+    const items = await Item.find({
+        moderationStatus: "approved"
+    })
+    .select("name description category type color location date status createdAt")
+    .sort({ createdAt: -1 });
+
+    return items;
+}
