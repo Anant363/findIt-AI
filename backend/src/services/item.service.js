@@ -11,7 +11,8 @@ export const createItem = async (itemData, userId) => {
 
 export const getApprovedItems = async ()=> {
     const items = await Item.find({
-        moderationStatus: "approved"
+        moderationStatus: "approved",
+        status: "active"
     })
     .select("name description category type color location date status createdAt")
     .sort({ createdAt: -1 });
@@ -22,7 +23,8 @@ export const getApprovedItems = async ()=> {
 export const getApprovedItemById = async (itemId) => {
     const item = await Item.findOne({
         _id: itemId,
-        moderationStatus: "approved"
+        moderationStatus: "approved",
+        status: "active"
     }).select(
         "name description category type color location date status createdAt"
     );
@@ -55,6 +57,23 @@ export const updateItem = async (itemId, userId, updateData) => {
     if (item.moderationStatus === "approved") {
         item.moderationStatus = "pending";
     }
+
+    await item.save();
+
+    return item;
+};
+
+export const withdrawItem = async (itemId, userId) => {
+    const item = await Item.findOne({
+        _id: itemId,
+        reportedBy: userId
+    });
+
+    if (!item) {
+        return null;
+    }
+
+    item.status = "closed";
 
     await item.save();
 
