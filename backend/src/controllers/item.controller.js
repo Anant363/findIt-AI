@@ -16,12 +16,13 @@ export const createItemController = async (req, res, next) => {
 
 export const getApprovedItemsController = async (req, res, next) => {
     try {
-        const items = await getApprovedItems();
+        const result = await getApprovedItems(req.validatedQuery);
 
         res.status(200).json({
             success: true,
-            count: items.length,
-            data: items
+            count: result.items.length,
+            pagination: result.pagination,
+            data: result.items
         });
     } catch (error) {
         next(error);

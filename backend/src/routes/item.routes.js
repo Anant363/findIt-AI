@@ -1,8 +1,9 @@
 import express from "express";
 import { protect } from "../middleware/auth.middleware.js";
 import validate from "../middleware/validate.middleware.js";
-import { createItemSchema, updateItemSchema } from "../validators/item.validator.js";
+import { createItemSchema, updateItemSchema, itemQuerySchema } from "../validators/item.validator.js";
 import { createItemController, getApprovedItemsController, getApprovedItemByIdController, getMyItemsController, updateItemController, withdrawItemController } from "../controllers/item.controller.js";
+import validateQuery from "../middleware/validate-query.middleware.js";
 
 const router = express.Router();
 
@@ -15,6 +16,7 @@ router.post(
 
 router.get(
     "/",
+    validateQuery(itemQuerySchema),
     getApprovedItemsController
 );
 

@@ -56,3 +56,30 @@ export const updateItemSchema = z.strictObject({
     (data) => Object.keys(data).length > 0,
     "At least one field must be provided for update"
 );
+
+export const itemQuerySchema = z.strictObject({
+    type: z.enum(["lost", "found"]).optional(),
+
+    category: z.enum([
+        "electronics",
+        "bags",
+        "clothing",
+        "accessories",
+        "documents",
+        "jewellery",
+        "keys",
+        "other"
+    ]).optional(),
+
+    color: z.string().trim().min(1).max(50).optional(),
+
+    location: z.string().trim().min(1).max(200).optional(),
+
+    search: z.string().trim().min(1).max(100).optional(),
+
+    sort: z.enum(["newest", "oldest"]).default("newest"),
+
+    page: z.coerce.number().int().positive().default(1),
+
+    limit: z.coerce.number().int().min(1).max(50).default(10)
+});
