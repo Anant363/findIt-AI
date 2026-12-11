@@ -39,3 +39,24 @@ export const getMyItems = async (userId) => {
 
     return items;
 };
+
+export const updateItem = async (itemId, userId, updateData) => {
+    const item = await Item.findOne({
+        _id: itemId,
+        reportedBy: userId
+    });
+
+    if (!item) {
+        return null;
+    }
+
+    Object.assign(item, updateData);
+
+    if (item.moderationStatus === "approved") {
+        item.moderationStatus = "pending";
+    }
+
+    await item.save();
+
+    return item;
+};

@@ -1,4 +1,4 @@
-import { createItem, getApprovedItems, getApprovedItemById, getMyItems } from "../services/item.service.js";
+import { createItem, getApprovedItems, getApprovedItemById, getMyItems, updateItem } from "../services/item.service.js";
 
 export const createItemController = async (req, res, next) => {
     try {
@@ -55,6 +55,30 @@ export const getMyItemsController = async (req, res, next) => {
             success: true,
             count: items.length,
             data: items
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const updateItemController = async (req, res, next) => {
+    try {
+        const item = await updateItem(
+            req.params.id,
+            req.user._id,
+            req.body
+        );
+
+        if (!item) {
+            const error = new Error("Item not found");
+            error.statusCode = 404;
+            throw error;
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Item updated successfully",
+            data: item
         });
     } catch (error) {
         next(error);
