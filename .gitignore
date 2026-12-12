@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+backend/uploads/
 
 # Node.js
 node_modules/
