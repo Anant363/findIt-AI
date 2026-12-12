@@ -2,6 +2,7 @@ import express from "express";
 import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import itemRoutes from "./routes/item.routes.js";
+import dashboardRoutes from "./routes/dashboard.routes.js";
 import errorHandler from "./middleware/error.middleware.js";
 
 import helmet from "helmet";
@@ -40,6 +41,7 @@ app.get("/", (req, res) => {
 app.use("/api/v1/health", healthRoutes);
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/items", itemRoutes);
+app.use("/api/v1/dashboard", dashboardRoutes);
 
 app.use(errorHandler);
 
