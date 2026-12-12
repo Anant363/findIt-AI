@@ -3,22 +3,38 @@ import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import itemRoutes from "./routes/item.routes.js";
 import errorHandler from "./middleware/error.middleware.js";
+
 import helmet from "helmet";
 import cors from "cors";
 
+import { uploadDirectory } from "./utils/image-storage.js";
+
 const app = express();
+
 app.use(cors({
-  origin: "http://localhost:5173"
+    origin: "http://localhost:5173"
 }));
 
 app.use(helmet());
-app.use(express.json({ limit: "10kb" }));
+
+app.use(express.json({
+    limit: "10kb"
+}));
+
+app.use(
+    "/uploads",
+    express.static(uploadDirectory, {
+        index: false,
+        dotfiles: "deny",
+        maxAge: "1d"
+    })
+);
 
 app.get("/", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Welcome to FindIt AI"
-  });
+    res.status(200).json({
+        success: true,
+        message: "Welcome to FindIt AI"
+    });
 });
 
 app.use("/api/v1/health", healthRoutes);

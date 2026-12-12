@@ -1,9 +1,27 @@
 import express from "express";
+
 import { protect } from "../middleware/auth.middleware.js";
 import validate from "../middleware/validate.middleware.js";
-import { createItemSchema, updateItemSchema, itemQuerySchema } from "../validators/item.validator.js";
-import { createItemController, getApprovedItemsController, getApprovedItemByIdController, getMyItemsController, updateItemController, withdrawItemController } from "../controllers/item.controller.js";
 import validateQuery from "../middleware/validate-query.middleware.js";
+
+import uploadImages from "../middleware/upload.middleware.js";
+
+import {
+    createItemSchema,
+    updateItemSchema,
+    itemQuerySchema
+} from "../validators/item.validator.js";
+
+import {
+    createItemController,
+    getApprovedItemsController,
+    getApprovedItemByIdController,
+    getMyItemsController,
+    updateItemController,
+    withdrawItemController,
+    addItemImagesController,
+    removeItemImageController
+} from "../controllers/item.controller.js";
 
 const router = express.Router();
 
@@ -21,11 +39,26 @@ router.get(
 );
 
 router.get(
-    "/my-items", protect, getMyItemsController
+    "/my-items",
+    protect,
+    getMyItemsController
+);
+
+router.post(
+    "/:id/images",
+    protect,
+    uploadImages,
+    addItemImagesController
+);
+
+router.delete(
+    "/:id/images/:filename",
+    protect,
+    removeItemImageController
 );
 
 router.get(
-    "/:id", 
+    "/:id",
     getApprovedItemByIdController
 );
 
@@ -36,6 +69,10 @@ router.patch(
     updateItemController
 );
 
-router.delete("/:id", protect, withdrawItemController);
+router.delete(
+    "/:id",
+    protect,
+    withdrawItemController
+);
 
-export default router; 
+export default router;

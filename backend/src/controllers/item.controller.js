@@ -1,4 +1,13 @@
-import { createItem, getApprovedItems, getApprovedItemById, getMyItems, updateItem, withdrawItem } from "../services/item.service.js";
+import {
+    createItem,
+    getApprovedItems,
+    getApprovedItemById,
+    getMyItems,
+    updateItem,
+    withdrawItem,
+    addItemImages,
+    removeItemImage
+} from "../services/item.service.js";
 
 export const createItemController = async (req, res, next) => {
     try {
@@ -102,6 +111,58 @@ export const withdrawItemController = async (req, res, next) => {
         res.status(200).json({
             success: true,
             message: "Item withdrawn successfully",
+            data: item
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const addItemImagesController = async (req, res, next) => {
+    try {
+        const item = await addItemImages(
+            req.params.id,
+            req.user._id,
+            req.files
+        );
+
+        if (!item) {
+            const error = new Error("Item not found");
+            error.statusCode = 404;
+            throw error;
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Images uploaded successfully",
+            data: item
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const removeItemImageController = async (req, res, next) => {
+    try {
+        const item = await removeItemImage(
+            req.params.id,
+            req.user._id,
+            req.params.filename
+        );
+
+        if (!item) {
+            const error = new Error(
+                "Item or image not found"
+            );
+
+            error.statusCode = 404;
+
+            throw error;
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Image removed successfully",
             data: item
         });
     } catch (error) {
