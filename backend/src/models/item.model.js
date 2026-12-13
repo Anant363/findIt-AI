@@ -22,14 +22,14 @@ const itemSchema = mongoose.Schema(
             type: String,
             required: true,
             enum: [
-            "electronics",
-            "bags",
-            "clothing",
-            "accessories",
-            "documents",
-            "jewellery",
-            "keys",
-            "other"
+                "electronics",
+                "bags",
+                "clothing",
+                "accessories",
+                "documents",
+                "jewellery",
+                "keys",
+                "other"
             ]
         },
 
@@ -71,11 +71,11 @@ const itemSchema = mongoose.Schema(
         status: {
             type: String,
             enum: [
-            "active",
-            "potential_match",
-            "under_verification",
-            "recovered",
-            "closed"
+                "active",
+                "potential_match",
+                "under_verification",
+                "recovered",
+                "closed"
             ],
             default: "active"
         },
@@ -84,8 +84,15 @@ const itemSchema = mongoose.Schema(
             type: String,
             enum: ["pending", "approved", "rejected"],
             default: "pending"
-        }
         },
+
+        moderationNote: {
+            type: String,
+            trim: true,
+            maxlength: 500,
+            default: null
+        }
+    },
     {
         timestamps: true
     }

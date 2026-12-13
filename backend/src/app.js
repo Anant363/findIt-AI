@@ -1,9 +1,12 @@
 import express from "express";
+
 import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import itemRoutes from "./routes/item.routes.js";
 import dashboardRoutes from "./routes/dashboard.routes.js";
 import notificationRoutes from "./routes/notification.routes.js";
+import adminRoutes from "./routes/admin.routes.js";
+
 import errorHandler from "./middleware/error.middleware.js";
 
 import helmet from "helmet";
@@ -44,6 +47,7 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/items", itemRoutes);
 app.use("/api/v1/dashboard", dashboardRoutes);
 app.use("/api/v1/notifications", notificationRoutes);
+app.use("/api/v1/admin", adminRoutes);
 
 app.use(errorHandler);
 

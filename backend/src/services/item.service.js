@@ -116,7 +116,7 @@ export const getMyItems = async (userId) => {
         reportedBy: userId
     })
         .select(
-            "name description category type color location date status moderationStatus images createdAt"
+            "name description category type color location date status moderationStatus moderationNote images createdAt"
         )
         .sort({ createdAt: -1 });
 
@@ -139,8 +139,9 @@ export const updateItem = async (
 
     Object.assign(item, updateData);
 
-    if (item.moderationStatus === "approved") {
+    if (item.moderationStatus !== "pending") {
         item.moderationStatus = "pending";
+        item.moderationNote = null;
     }
 
     await item.save();
@@ -194,8 +195,9 @@ export const addItemImages = async (
     try {
         item.images.push(...imagePaths);
 
-        if (item.moderationStatus === "approved") {
+        if (item.moderationStatus !== "pending") {
             item.moderationStatus = "pending";
+            item.moderationNote = null;
         }
 
         await item.save();
@@ -231,8 +233,9 @@ export const removeItemImage = async (
 
     item.images.splice(imageIndex, 1);
 
-    if (item.moderationStatus === "approved") {
+    if (item.moderationStatus !== "pending") {
         item.moderationStatus = "pending";
+        item.moderationNote = null;
     }
 
     await item.save();
