@@ -53,3 +53,14 @@ export const getDashboardSummary = async (userId) => {
         closedReports
     };
 };
+
+export const getRecentReports = async (userId) => {
+    const reports = await Item.find({
+        reportedBy: userId
+    })
+        .select("name category type status moderationStatus images createdAt")
+        .sort({ createdAt: -1 })
+        .limit(5);
+
+    return reports;
+};
