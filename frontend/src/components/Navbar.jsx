@@ -1,8 +1,8 @@
-function Navbar() {
+function Navbar({ title, tagline}) {
     return (
         <nav>
-            <h2>FindIt AI</h2>
-            <p>Lost something? Let's help you find it.</p>
+            <h2>{title}</h2>
+            <p>{tagline}</p>
         </nav>
     );
 }
