@@ -1,29 +1,21 @@
-import { useState } from "react";
 import Navbar from "./components/Navbar";
+import ItemList from "./components/ItemList";
 
 function App() {
-  const [count, setCount] = useState(0);
+    const items = ["Laptop", "Wallet", "Phone"];
 
-  return (
-    <>
-      <Navbar 
-        title="FindIt AI"
-        tagline="Lost something? Let's help you lose it."
-      />
+    return (
+        <>
+            <Navbar
+                title="FindIt AI"
+                tagline="Lost something? Let's help you find it."
+            />
 
-      <h1>Welcome to FindIt AI</h1>
-      
-      <h2>Count: {count}</h2>
+            <h1>Welcome to FindIt AI</h1>
 
-      <button onClick={() => {setCount((previousCount) => previousCount + 1);}}>
-        Increase Count
-      </button>
-
-      <button onClick={() => setCount(count-1)}>
-        Decrease Count
-      </button>
-    </>
-  );
+            <ItemList items={items} />
+        </>
+    );
 }
 
 export default App;
