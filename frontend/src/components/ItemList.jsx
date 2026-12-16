@@ -1,3 +1,5 @@
+import ItemCard from "./ItemCard";
+
 function ItemList({ items }) {
     return (
         <>
@@ -5,7 +7,12 @@ function ItemList({ items }) {
 
             <ul>
                 {items.map((item) => (
-                    <li key={item}>{item}</li>
+                    <ItemCard
+                        key={item.id}
+                        name={item.name}
+                        type={item.type}
+                        location={item.location}
+                    />
                 ))}
             </ul>
         </>

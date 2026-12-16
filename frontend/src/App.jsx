@@ -2,7 +2,26 @@ import Navbar from "./components/Navbar";
 import ItemList from "./components/ItemList";
 
 function App() {
-    const items = ["Laptop", "Wallet", "Phone"];
+    const items = [
+        {
+            id: "101",
+            name: "Laptop",
+            type: "Lost",
+            location: "Delhi"
+        },
+        {
+            id: "102",
+            name: "Wallet",
+            type: "Found",
+            location: "Mumbai"
+        },
+        {
+            id: "103",
+            name: "Phone",
+            type: "Lost",
+            location: "Bangalore"
+        }
+    ];
 
     return (
         <>
