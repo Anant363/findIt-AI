@@ -5,16 +5,20 @@ function ItemList({ items }) {
         <>
             <h2>Recently Reported Items</h2>
 
-            <ul>
-                {items.map((item) => (
-                    <ItemCard
-                        key={item.id}
-                        name={item.name}
-                        type={item.type}
-                        location={item.location}
-                    />
-                ))}
-            </ul>
+            {items.length > 0 ? (
+                <ul>
+                    {items.map((item) => (
+                        <ItemCard
+                            key={item.id}
+                            name={item.name}
+                            type={item.type}
+                            location={item.location}
+                        />
+                    ))}
+                </ul>
+            ) : (
+                <p>No reports found. Try a different search.</p>
+            )}
         </>
     );
 }
