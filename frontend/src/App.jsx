@@ -1,27 +1,19 @@
+import { useState } from "react";
 import Navbar from "./components/Navbar";
 import ItemList from "./components/ItemList";
 
 function App() {
+    const [search, setSearch] = useState("");
+
     const items = [
-        {
-            id: "101",
-            name: "Laptop",
-            type: "Lost",
-            location: "Delhi"
-        },
-        {
-            id: "102",
-            name: "Wallet",
-            type: "Found",
-            location: "Mumbai"
-        },
-        {
-            id: "103",
-            name: "Phone",
-            type: "Lost",
-            location: "Bangalore"
-        }
+        { id: "101", name: "Laptop", type: "Lost", location: "Delhi" },
+        { id: "102", name: "Wallet", type: "Found", location: "Mumbai" },
+        { id: "103", name: "Phone", type: "Lost", location: "Bangalore" }
     ];
+
+    const filteredItems = items.filter((item)=>
+        item.name.toLowerCase().includes(search.toLowerCase())
+    );
 
     return (
         <>
@@ -32,7 +24,14 @@ function App() {
 
             <h1>Welcome to FindIt AI</h1>
 
-            <ItemList items={items} />
+            <input
+                type="text"
+                placeholder="Search for an item..."
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+            />
+
+            <ItemList items={filteredItems} />
         </>
     );
 }
