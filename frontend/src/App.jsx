@@ -1,19 +1,14 @@
 import { useState } from "react";
 import Navbar from "./components/Navbar";
-import ItemList from "./components/ItemList";
 
 function App() {
-    const [search, setSearch] = useState("");
+    const [itemName, setItemName] = useState("");
 
-    const items = [
-        { id: "101", name: "Laptop", type: "Lost", location: "Delhi" },
-        { id: "102", name: "Wallet", type: "Found", location: "Mumbai" },
-        { id: "103", name: "Phone", type: "Lost", location: "Bangalore" }
-    ];
+    function handleSubmit(event) {
+        event.preventDefault();
 
-    const filteredItems = items.filter((item)=>
-        item.name.toLowerCase().includes(search.toLowerCase())
-    );
+        console.log("Submitted item:", itemName);
+    }
 
     return (
         <>
@@ -22,16 +17,21 @@ function App() {
                 tagline="Lost something? Let's help you find it."
             />
 
-            <h1>Welcome to FindIt AI</h1>
+            <h1>Report an Item</h1>
 
-            <input
-                type="text"
-                placeholder="Search for an item..."
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-            />
+            <form onSubmit={handleSubmit}>
+                <label htmlFor="itemName">Item Name:</label>
 
-            <ItemList items={filteredItems} />
+                <input
+                    id="itemName"
+                    type="text"
+                    value={itemName}
+                    onChange={(event) => setItemName(event.target.value)}
+                    placeholder="Enter item name"
+                />
+
+                <button type="submit">Submit Report</button>
+            </form>
         </>
     );
 }
