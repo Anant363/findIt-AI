@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 
-import Navbar from "./components/Navbar";
+import MainLayout from "./layouts/MainLayout";
 
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -14,16 +14,16 @@ import NotFoundPage from "./pages/NotFoundPage";
 function App() {
     return (
         <BrowserRouter>
-            <Navbar />
-
             <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/login" element={<LoginPage />} />
-                <Route path="/register" element={<RegisterPage />} />
-                <Route path="/items" element={<ItemsPage />} />
-                <Route path="/report" element={<ReportPage />} />
-                <Route path="/dashboard" element={<DashboardPage />} />
-                <Route path="/admin" element={<AdminDashboardPage />} />
+                <Route element={<MainLayout />}>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/login" element={<LoginPage />} />
+                    <Route path="/register" element={<RegisterPage />} />
+                    <Route path="/items" element={<ItemsPage />} />
+                    <Route path="/report" element={<ReportPage />} />
+                    <Route path="/dashboard" element={<DashboardPage />} />
+                    <Route path="/admin" element={<AdminDashboardPage />} />
+                </Route>
 
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>
